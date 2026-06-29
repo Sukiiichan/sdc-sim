@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cluster Thermal Visualisation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="visualisation.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Thermal Simulation Visualisation</h1>
+            <p>Real-time chip temperature monitoring</p>
+        </header>
+
+        <main class="dashboard">
+            <aside class="control-panel glass-panel">
+                <div class="control-group">
+                    <h2>Cluster Type</h2>
+                    <div class="toggle-switch">
+                        <input type="radio" id="container-mode" name="cluster-mode" value="container" checked>
+                        <label for="container-mode">Container</label>
+                        <input type="radio" id="constellation-mode" name="cluster-mode" value="constellation">
+                        <label for="constellation-mode">Constellation</label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h2>Deployment Policy</h2>
+                    <div class="toggle-switch">
+                        <input type="radio" id="even-mode" name="deployment-mode" value="even" checked>
+                        <label for="even-mode">Even</label>
+                        <input type="radio" id="greedy-mode" name="deployment-mode" value="greedy">
+                        <label for="greedy-mode">Greedy</label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h2>Iteration Tracker</h2>
+                    <select id="iteration-select" class="custom-select">
+                        <option value="none">-- None --</option>
+                        <option value="0">Iteration 0</option>
+                        <option value="1">Iteration 1</option>
+                        <option value="2">Iteration 2</option>
+                        <option value="3">Iteration 3</option>
+                        <option value="4">Iteration 4</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <h2>Time Control</h2>
+                    <div class="time-display">
+                        <span id="current-time">Tick: 0</span>
+                    </div>
+                    <input type="range" id="time-slider" min="0" max="100" value="0" step="1">
+                    
+                    <button id="play-pause-btn" class="primary-btn">
+                        <span class="icon">▶</span> Play
+                    </button>
+                </div>
+
+                <div class="control-group legend-group">
+                    <h2>Legend</h2>
+                    <div class="legend" style="margin-bottom: 12px;">
+                        <div class="legend-gradient"></div>
+                        <div class="legend-labels">
+                            <span id="legend-min">Min K</span>
+                            <span id="legend-max">Max K</span>
+                        </div>
+                    </div>
+                    <div class="legend-finished">
+                        <div class="finished-legend-icon">✓</div>
+                        <span>Finished Iteration</span>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="viz-area glass-panel">
+                <div id="loading-indicator">Loading Data...</div>
+                <div id="grid-container" class="grid-container hidden">
+                    <!-- Nodes will be injected here by JS -->
+                </div>
+                <div id="tooltip" class="tooltip hidden">
+                    <div class="tt-header">Node <span id="tt-node-id">-</span></div>
+                    <div class="tt-body">
+                        <div>Temp: <span id="tt-temp">-</span> K</div>
+                        <div>Speed: <span id="tt-speed">-</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="visualisation.js" defer></script>
+</body>
+</html>
